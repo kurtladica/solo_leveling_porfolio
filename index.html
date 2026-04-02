@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEN AKISATO | System User</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-container">
+            <div class="loading-ring"></div>
+            <div class="loading-text">
+                <span class="level-text">SYSTEM INITIALIZING</span>
+                <span class="dots">...</span>
+            </div>
+            <div class="loading-bar-container">
+                <div class="loading-bar"></div>
+            </div>
+            <div class="loading-percentage">0%</div>
+            <div class="loading-status">Loading User Profile: Zen Akisato</div>
+        </div>
+    </div>
+
+    <!-- Cursor Effects -->
+    <div id="cursor-glow"></div>
+    <div id="cursor-trail"></div>
+
+    <!-- Audio Toggle -->
+    <button id="audio-toggle" class="audio-btn" title="Toggle Ambient Sound">
+        <svg class="audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path class="sound-waves" d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+    </button>
+
+    <!-- Floating HUD Menu -->
+    <nav id="hud-menu" class="hud-menu">
+        <div class="hud-container">
+            <button class="hud-item" data-target="#hero" data-label="START">
+                <span class="hud-bracket">[</span>
+                <span class="hud-text">START</span>
+                <span class="hud-bracket">]</span>
+                <div class="hud-glow"></div>
+            </button>
+            <button class="hud-item" data-target="#character" data-label="CHARACTER">
+                <span class="hud-bracket">[</span>
+                <span class="hud-text">CHARACTER</span>
+                <span class="hud-bracket">]</span>
+                <div class="hud-glow"></div>
+            </button>
+            <button class="hud-item" data-target="#skills" data-label="SKILLS">
+                <span class="hud-bracket">[</span>
+                <span class="hud-text">SKILLS</span>
+                <span class="hud-bracket">]</span>
+                <div class="hud-glow"></div>
+            </button>
+            <button class="hud-item" data-target="#projects" data-label="PROJECTS">
+                <span class="hud-bracket">[</span>
+                <span class="hud-text">PROJECTS</span>
+                <span class="hud-bracket">]</span>
+                <div class="hud-glow"></div>
+            </button>
+            <button class="hud-item" data-target="#system" data-label="SYSTEM">
+                <span class="hud-bracket">[</span>
+                <span class="hud-text">SYSTEM</span>
+                <span class="hud-bracket">]</span>
+                <div class="hud-glow"></div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Level Up Notification -->
+    <div id="levelup-notification" class="levelup-notification">
+        <div class="levelup-content">
+            <div class="levelup-icon">↑</div>
+            <div class="levelup-text">
+                <span class="levelup-label">LEVEL UP!</span>
+                <span class="levelup-value">Level <span id="new-level">2</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal System -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-container">
+            <button class="modal-close">&times;</button>
+            <div class="modal-content">
+                <h3 class="modal-title"></h3>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section (PRESERVED) -->
+    <section id="hero" class="hero-section">
+        <canvas id="particle-canvas"></canvas>
+        <canvas id="ocean-canvas"></canvas>
+        <canvas id="fog-canvas"></canvas>
+        
+        <!-- System Info Overlay -->
+        <div class="system-overlay">
+            <div class="system-info">
+                <span class="system-label">SYSTEM USER INITIALIZED</span>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-character-container">
+                <div class="character-silhouette">
+                    <div class="character-glow"></div>
+                    <div class="windsurf-board"></div>
+                    <div class="character-aura"></div>
+                    <div class="dual-daggers">
+                        <div class="dagger left"></div>
+                        <div class="dagger right"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-text-container">
+                <div class="identity-badge">
+                    <span class="identity-name">ZEN AKISATO</span>
+                    <span class="identity-role">Petroleum Engineering Student</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line title-top">ARISE</span>
+                    <span class="title-line title-main">THE STORM</span>
+                </h1>
+                <p class="hero-subtitle">Harnessing Energy. Mastering Systems. Building the Future.</p>
+                <div class="hero-cta">
+                    <button class="cta-button" id="enter-dungeon">
+                        <span class="cta-text">Initialize System</span>
+                        <span class="cta-glow"></span>
+                    </button>
+                </div>
+            </div>
+            <div class="floating-elements">
+                <div class="float-orb orb-1"></div>
+                <div class="float-orb orb-2"></div>
+                <div class="float-orb orb-3"></div>
+                <div class="float-orb orb-4"></div>
+                <div class="float-orb orb-5"></div>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- Character Panel Section -->
+    <section id="character" class="character-section">
+        <div class="section-container">
+            <h2 class="section-title">
+                <span class="title-bg">STATUS</span>
+                <span class="title-fg">USER PROFILE</span>
+            </h2>
+            
+            <div class="character-panel">
+                <div class="character-card">
+                    <div class="character-avatar-large">
+                        <div class="avatar-glow-ring"></div>
+                        <div class="avatar-inner-large">
+                            <div class="avatar-silhouette-large"></div>
+                            <div class="avatar-aura-large"></div>
+                        </div>
+                        <div class="level-badge" id="level-badge">Lv.1</div>
+                    </div>
+                    
+                    <div class="character-details">
+                        <h3 class="character-name">ZEN AKISATO</h3>
+                        <p class="character-class">Class: Petroleum Engineer</p>
+                        <div class="rank-display">
+                            <span class="rank-label">Rank:</span>
+                            <span class="rank-value" id="rank-value">E</span>
+                            <div class="rank-bar">
+                                <div class="rank-progress" id="rank-progress"></div>
+                            </div>
+                        </div>
+                        <p class="character-tagline">"Harnessing Energy. Mastering Systems."</p>
+                    </div>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card-enhanced" data-stat="intelligence">
+                        <div class="stat-header">
+                            <div class="stat-icon-enhanced">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                </svg>
+                            </div>
+                            <span class="stat-name">INTELLIGENCE</span>
+                            <span class="stat-number" data-value="78">0</span>
+                        </div>
+                        <div class="stat-bar-enhanced">
+                            <div class="stat-fill" data-value="78"></div>
+                            <div class="stat-shimmer"></div>
+                        </div>
+                        <div class="stat-glow"></div>
+                    </div>
+                    
+                    <div class="stat-card-enhanced" data-stat="engineering">
+                        <div class="stat-header">
+                            <div class="stat-icon-enhanced">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                                    <polyline points="2 17 12 22 22 17"/>
+                                    <polyline points="2 12 12 17 22 12"/>
+                                </svg>
+                            </div>
+                            <span class="stat-name">ENGINEERING</span>
+                            <span class="stat-number" data-value="85">0</span>
+                        </div>
+                        <div class="stat-bar-enhanced">
+                            <div class="stat-fill" data-value="85"></div>
+                            <div class="stat-shimmer"></div>
+                        </div>
+                        <div class="stat-glow"></div>
+                    </div>
+                    
+                    <div class="stat-card-enhanced" data-stat="coding">
+                        <div class="stat-header">
+                            <div class="stat-icon-enhanced">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="16 18 22 12 16 6"/>
+                                    <polyline points="8 6 2 12 8 18"/>
+                                </svg>
+                            </div>
+                            <span class="stat-name">CODING</span>
+                            <span class="stat-number" data-value="72">0</span>
+                        </div>
+                        <div class="stat-bar-enhanced">
+                            <div class="stat-fill" data-value="72"></div>
+                            <div class="stat-shimmer"></div>
+                        </div>
+                        <div class="stat-glow"></div>
+                    </div>
+                    
+                    <div class="stat-card-enhanced" data-stat="creativity">
+                        <div class="stat-header">
+                            <div class="stat-icon-enhanced">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                            </div>
+                            <span class="stat-name">CREATIVITY</span>
+                            <span class="stat-number" data-value="68">0</span>
+                        </div>
+                        <div class="stat-bar-enhanced">
+                            <div class="stat-fill" data-value="68"></div>
+                            <div class="stat-shimmer"></div>
+                        </div>
+                        <div class="stat-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        <div class="section-container">
+            <h2 class="section-title">
+                <span class="title-bg">SKILLS</span>
+                <span class="title-fg">ABILITY TREE</span>
+            </h2>
+            
+            <div class="skills-grid-enhanced">
+                <div class="skill-card-enhanced" data-skill="system-dev" data-rank="A">
+                    <div class="skill-border"></div>
+                    <div class="skill-content-enhanced">
+                        <div class="skill-icon-enhanced">
+                            <svg viewBox="0 0 64 64" fill="none">
+                                <defs>
+                                    <linearGradient id="sysGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#6a5cff"/>
+                                        <stop offset="100%" style="stop-color:#00f0ff"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="8" y="12" width="48" height="40" rx="4" stroke="url(#sysGrad)" stroke-width="3" fill="none"/>
+                                <path d="M20 28h24M20 36h16" stroke="url(#sysGrad)" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="44" cy="36" r="4" fill="url(#sysGrad)"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-name-enhanced">System Development</h3>
+                        <p class="skill-desc-enhanced">Building robust applications and tools with modern frameworks</p>
+                        <div class="skill-rank">Rank: <span class="rank-a">A</span></div>
+                        <button class="skill-details-btn">View Details</button>
+                    </div>
+                    <div class="skill-particles-container"></div>
+                </div>
+                
+                <div class="skill-card-enhanced" data-skill="modding" data-rank="S">
+                    <div class="skill-border"></div>
+                    <div class="skill-content-enhanced">
+                        <div class="skill-icon-enhanced">
+                            <svg viewBox="0 0 64 64" fill="none">
+                                <defs>
+                                    <linearGradient id="modGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00f0ff"/>
+                                        <stop offset="100%" style="stop-color:#6a5cff"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M32 4L60 20v24L32 60L4 44V20L32 4z" stroke="url(#modGrad)" stroke-width="3" fill="none"/>
+                                <circle cx="32" cy="32" r="8" fill="url(#modGrad)"/>
+                                <path d="M32 16v8M48 32h-8M32 48v-8M16 32h8" stroke="url(#modGrad)" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-name-enhanced">Modding Engineering</h3>
+                        <p class="skill-desc-enhanced">Advanced game modification and engine manipulation</p>
+                        <div class="skill-rank">Rank: <span class="rank-s">S</span></div>
+                        <button class="skill-details-btn">View Details</button>
+                    </div>
+                    <div class="skill-particles-container"></div>
+                </div>
+                
+                <div class="skill-card-enhanced" data-skill="uiux" data-rank="B">
+                    <div class="skill-border"></div>
+                    <div class="skill-content-enhanced">
+                        <div class="skill-icon-enhanced">
+                            <svg viewBox="0 0 64 64" fill="none">
+                                <defs>
+                                    <linearGradient id="uiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#6a5cff"/>
+                                        <stop offset="100%" style="stop-color:#ff6b9d"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="8" y="8" width="20" height="20" rx="2" fill="url(#uiGrad)" opacity="0.8"/>
+                                <rect x="36" y="8" width="20" height="20" rx="2" stroke="url(#uiGrad)" stroke-width="2" fill="none"/>
+                                <rect x="8" y="36" width="20" height="20" rx="2" stroke="url(#uiGrad)" stroke-width="2" fill="none"/>
+                                <rect x="36" y="36" width="20" height="20" rx="2" fill="url(#uiGrad)" opacity="0.6"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-name-enhanced">UI/UX Design</h3>
+                        <p class="skill-desc-enhanced">Creating intuitive and visually stunning user interfaces</p>
+                        <div class="skill-rank">Rank: <span class="rank-b">B</span></div>
+                        <button class="skill-details-btn">View Details</button>
+                    </div>
+                    <div class="skill-particles-container"></div>
+                </div>
+                
+                <div class="skill-card-enhanced" data-skill="problem-solving" data-rank="A">
+                    <div class="skill-border"></div>
+                    <div class="skill-content-enhanced">
+                        <div class="skill-icon-enhanced">
+                            <svg viewBox="0 0 64 64" fill="none">
+                                <defs>
+                                    <linearGradient id="probGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00f0ff"/>
+                                        <stop offset="100%" style="stop-color:#ffd700"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M32 8c-13.25 0-24 10.75-24 24s10.75 24 24 24 24-10.75 24-24S45.25 8 32 8z" stroke="url(#probGrad)" stroke-width="3" fill="none"/>
+                                <path d="M32 20v12l8 8" stroke="url(#probGrad)" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="32" cy="20" r="3" fill="url(#probGrad)"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-name-enhanced">Problem Solving</h3>
+                        <p class="skill-desc-enhanced">Analytical thinking and creative solution architecture</p>
+                        <div class="skill-rank">Rank: <span class="rank-a">A</span></div>
+                        <button class="skill-details-btn">View Details</button>
+                    </div>
+                    <div class="skill-particles-container"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="section-container">
+            <h2 class="section-title">
+                <span class="title-bg">INVENTORY</span>
+                <span class="title-fg">PROJECT SYSTEM</span>
+            </h2>
+            
+            <div class="projects-grid">
+                <div class="project-card featured" data-project="rusty-work">
+                    <div class="project-glow"></div>
+                    <div class="project-border"></div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <div class="project-icon">
+                                <svg viewBox="0 0 64 64" fill="none">
+                                    <defs>
+                                        <linearGradient id="rustGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#ff6b35"/>
+                                            <stop offset="100%" style="stop-color:#f7931e"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M32 4L56 16v32L32 60L8 48V16L32 4z" fill="url(#rustGrad)" opacity="0.3"/>
+                                    <path d="M32 4L56 16v32L32 60L8 48V16L32 4z" stroke="url(#rustGrad)" stroke-width="2" fill="none"/>
+                                    <path d="M32 20l12 6v16l-12 6-12-6V26l12-6z" fill="url(#rustGrad)"/>
+                                    <circle cx="32" cy="32" r="4" fill="#0a0a0f"/>
+                                </svg>
+                            </div>
+                            <div class="project-meta">
+                                <span class="project-type">MAIN PROJECT</span>
+                                <span class="project-rarity legendary">LEGENDARY</span>
+                            </div>
+                        </div>
+                        <h3 class="project-title">Rusty Work</h3>
+                        <p class="project-desc">Advanced modding tool for Rusted Warfare. Engineered for efficiency, designed for power users.</p>
+                        <ul class="project-features">
+                            <li>Custom unit configuration system</li>
+                            <li>Real-time map editor integration</li>
+                            <li>Automated deployment pipeline</li>
+                            <li>Performance optimization suite</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button class="project-btn primary" onclick="openProjectModal('rusty-work')">
+                                <span>Open Project</span>
+                                <div class="btn-glow"></div>
+                            </button>
+                            <button class="project-btn secondary">
+                                <span>View Code</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card" data-project="portfolio-system">
+                    <div class="project-glow"></div>
+                    <div class="project-border"></div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <div class="project-icon">
+                                <svg viewBox="0 0 64 64" fill="none">
+                                    <defs>
+                                        <linearGradient id="portGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#6a5cff"/>
+                                            <stop offset="100%" style="stop-color:#00f0ff"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="8" y="8" width="48" height="48" rx="4" stroke="url(#portGrad)" stroke-width="2" fill="none"/>
+                                    <circle cx="24" cy="24" r="6" fill="url(#portGrad)"/>
+                                    <rect x="36" y="16" width="12" height="8" rx="2" fill="url(#portGrad)" opacity="0.6"/>
+                                    <rect x="16" y="36" width="32" height="12" rx="2" fill="url(#portGrad)" opacity="0.4"/>
+                                </svg>
+                            </div>
+                            <div class="project-meta">
+                                <span class="project-type">WEB SYSTEM</span>
+                                <span class="project-rarity epic">EPIC</span>
+                            </div>
+                        </div>
+                        <h3 class="project-title">Portfolio System</h3>
+                        <p class="project-desc">Interactive portfolio with game-style UI/UX and dynamic animations.</p>
+                        <div class="project-actions">
+                            <button class="project-btn primary" onclick="openProjectModal('portfolio-system')">
+                                <span>View Details</span>
+                                <div class="btn-glow"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card" data-project="engineering-tools">
+                    <div class="project-glow"></div>
+                    <div class="project-border"></div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <div class="project-icon">
+                                <svg viewBox="0 0 64 64" fill="none">
+                                    <defs>
+                                        <linearGradient id="engGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#00f0ff"/>
+                                            <stop offset="100%" style="stop-color:#6a5cff"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <circle cx="32" cy="32" r="24" stroke="url(#engGrad)" stroke-width="2" fill="none"/>
+                                    <path d="M32 16v32M16 32h32" stroke="url(#engGrad)" stroke-width="2"/>
+                                    <circle cx="32" cy="32" r="8" fill="url(#engGrad)" opacity="0.5"/>
+                                </svg>
+                            </div>
+                            <div class="project-meta">
+                                <span class="project-type">UTILITY</span>
+                                <span class="project-rarity rare">RARE</span>
+                            </div>
+                        </div>
+                        <h3 class="project-title">Engineering Tools</h3>
+                        <p class="project-desc">Collection of petroleum engineering calculation and analysis utilities.</p>
+                        <div class="project-actions">
+                            <button class="project-btn primary" onclick="openProjectModal('engineering-tools')">
+                                <span>View Details</span>
+                                <div class="btn-glow"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Section -->
+    <section id="system" class="system-section">
+        <div class="section-container">
+            <h2 class="section-title">
+                <span class="title-bg">SYSTEM</span>
+                <span class="title-fg">CONFIGURATION</span>
+            </h2>
+            
+            <div class="system-grid">
+                <div class="system-card">
+                    <h3 class="system-card-title">System Status</h3>
+                    <div class="system-status">
+                        <div class="status-item">
+                            <span class="status-label">Core System</span>
+                            <span class="status-value online">ONLINE</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Animation Engine</span>
+                            <span class="status-value online">ONLINE</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Particle System</span>
+                            <span class="status-value online">ACTIVE</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Audio Module</span>
+                            <span class="status-value" id="audio-status">STANDBY</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="system-card">
+                    <h3 class="system-card-title">User Statistics</h3>
+                    <div class="user-stats">
+                        <div class="user-stat">
+                            <span class="user-stat-label">Total XP</span>
+                            <span class="user-stat-value" id="total-xp">0</span>
+                        </div>
+                        <div class="user-stat">
+                            <span class="user-stat-label">Current Level</span>
+                            <span class="user-stat-value" id="current-level">1</span>
+                        </div>
+                        <div class="user-stat">
+                            <span class="user-stat-label">Next Level</span>
+                            <span class="user-stat-value" id="next-level">2</span>
+                        </div>
+                        <div class="user-stat">
+                            <span class="user-stat-label">XP to Next</span>
+                            <span class="user-stat-value" id="xp-needed">1000</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="system-card wide">
+                    <h3 class="system-card-title">Contact Protocol</h3>
+                    <div class="contact-grid">
+                        <a href="mailto:zen.akisato@example.com" class="contact-link">
+                            <span class="contact-icon">@</span>
+                            <span class="contact-text">zen.akisato@example.com</span>
+                        </a>
+                        <a href="#" class="contact-link">
+                            <span class="contact-icon">GH</span>
+                            <span class="contact-text">github.com/zenakisato</span>
+                        </a>
+                        <a href="#" class="contact-link">
+                            <span class="contact-icon">LI</span>
+                            <span class="contact-text">linkedin.com/in/zenakisato</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- XP Bar -->
+    <div class="xp-bar-container" id="xp-bar">
+        <div class="xp-info">
+            <span class="xp-level">LV.<span id="xp-level-display">1</span></span>
+            <span class="xp-text"><span id="xp-current">0</span> / <span id="xp-max">1000</span> XP</span>
+        </div>
+        <div class="xp-bar">
+            <div class="xp-fill" id="xp-fill"></div>
+            <div class="xp-shimmer"></div>
+        </div>
+        <div class="xp-glow"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="footer-logo">ZEN AKISATO</span>
+                <p class="footer-tagline">Harnessing Energy. Mastering Systems. Building the Future.</p>
+            </div>
+            <div class="footer-social">
+                <a href="#" class="social-link" data-hover-sound="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-link" data-hover-sound="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-link" data-hover-sound="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-link" data-hover-sound="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                    </svg>
+                </a>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 Zen Akisato. System Online.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
